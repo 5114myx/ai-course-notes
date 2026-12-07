@@ -1,0 +1,384 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="思屿 AI Notes：一个清晰、专注的人工智能课程笔记空间。">
+  <meta name="theme-color" content="#0b0f14">
+  <title>思屿 · AI 课程笔记</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <svg class="svg-sprite" aria-hidden="true">
+    <symbol id="icon-grid" viewBox="0 0 24 24">
+      <rect x="3" y="3" width="7" height="7" rx="2"></rect>
+      <rect x="14" y="3" width="7" height="7" rx="2"></rect>
+      <rect x="3" y="14" width="7" height="7" rx="2"></rect>
+      <rect x="14" y="14" width="7" height="7" rx="2"></rect>
+    </symbol>
+    <symbol id="icon-book" viewBox="0 0 24 24">
+      <path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v17H6.5A2.5 2.5 0 0 0 4 22V5.5Z"></path>
+      <path d="M4 18.5A2.5 2.5 0 0 1 6.5 16H20"></path>
+    </symbol>
+    <symbol id="icon-bookmark" viewBox="0 0 24 24">
+      <path d="M6 4.8A1.8 1.8 0 0 1 7.8 3h8.4A1.8 1.8 0 0 1 18 4.8V21l-6-3.8L6 21V4.8Z"></path>
+    </symbol>
+    <symbol id="icon-clock" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="9"></circle>
+      <path d="M12 7v5l3 2"></path>
+    </symbol>
+    <symbol id="icon-search" viewBox="0 0 24 24">
+      <circle cx="11" cy="11" r="7"></circle>
+      <path d="m20 20-4-4"></path>
+    </symbol>
+    <symbol id="icon-plus" viewBox="0 0 24 24">
+      <path d="M12 5v14M5 12h14"></path>
+    </symbol>
+    <symbol id="icon-sun" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="4"></circle>
+      <path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path>
+    </symbol>
+    <symbol id="icon-moon" viewBox="0 0 24 24">
+      <path d="M20.5 15.3A8.5 8.5 0 0 1 8.7 3.5a8.5 8.5 0 1 0 11.8 11.8Z"></path>
+    </symbol>
+    <symbol id="icon-arrow" viewBox="0 0 24 24">
+      <path d="M5 12h14M14 7l5 5-5 5"></path>
+    </symbol>
+    <symbol id="icon-chevron" viewBox="0 0 24 24">
+      <path d="m9 18 6-6-6-6"></path>
+    </symbol>
+    <symbol id="icon-close" viewBox="0 0 24 24">
+      <path d="M6 6l12 12M18 6 6 18"></path>
+    </symbol>
+    <symbol id="icon-check" viewBox="0 0 24 24">
+      <path d="m5 12 4 4L19 6"></path>
+    </symbol>
+    <symbol id="icon-menu" viewBox="0 0 24 24">
+      <path d="M4 7h16M4 12h16M4 17h16"></path>
+    </symbol>
+    <symbol id="icon-github" viewBox="0 0 24 24">
+      <path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3.3-.4 6.8-1.6 6.8-7.4A5.8 5.8 0 0 0 19.3 3 5.4 5.4 0 0 0 19.1.5S17.9.1 15 2a13.4 13.4 0 0 0-6 0C6.1.1 4.9.5 4.9.5A5.4 5.4 0 0 0 4.7 3a5.8 5.8 0 0 0-1.5 4.1c0 5.8 3.5 7 6.8 7.4a4.8 4.8 0 0 0-1 3.5v4"></path>
+      <path d="M9 19c-3 .9-3-1.5-4.2-2"></path>
+    </symbol>
+  </svg>
+
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <div class="brand">
+        <a class="brand-mark" href="#" aria-label="返回首页">
+          <span class="brand-orbit orbit-one"></span>
+          <span class="brand-orbit orbit-two"></span>
+          <span class="brand-core"></span>
+        </a>
+        <a class="brand-copy" href="#">
+          <strong>思屿</strong>
+          <span>AI NOTES</span>
+        </a>
+        <button class="icon-btn sidebar-close" id="sidebarClose" aria-label="关闭菜单">
+          <svg><use href="#icon-close"></use></svg>
+        </button>
+      </div>
+
+      <button class="new-note-btn" id="newNoteBtn">
+        <span class="new-note-plus"><svg><use href="#icon-plus"></use></svg></span>
+        <span>新建笔记</span>
+        <kbd>N</kbd>
+      </button>
+
+      <nav class="primary-nav" aria-label="主要导航">
+        <p class="nav-label">知识空间</p>
+        <button class="nav-item active" data-view="all">
+          <svg><use href="#icon-grid"></use></svg>
+          <span>全部笔记</span>
+          <span class="nav-count" id="allCount">0</span>
+        </button>
+        <button class="nav-item" data-view="bookmarks">
+          <svg><use href="#icon-bookmark"></use></svg>
+          <span>我的收藏</span>
+          <span class="nav-count" id="bookmarkCount">0</span>
+        </button>
+        <button class="nav-item" data-view="recent">
+          <svg><use href="#icon-clock"></use></svg>
+          <span>最近阅读</span>
+        </button>
+      </nav>
+
+      <div class="course-section">
+        <div class="course-heading">
+          <p class="nav-label">课程目录</p>
+          <span id="courseCount">0 门</span>
+        </div>
+        <div class="course-list" id="courseList"></div>
+      </div>
+
+      <div class="streak-card">
+        <div class="streak-head">
+          <span class="streak-icon">↗</span>
+          <span>本周学习</span>
+          <strong id="weekMinutes">0 min</strong>
+        </div>
+        <div class="week-dots" id="weekDots" aria-label="本周学习记录"></div>
+        <div class="progress-label">
+          <span>课程完成度</span>
+          <strong id="completionText">0%</strong>
+        </div>
+        <div class="progress-track"><span id="completionBar"></span></div>
+      </div>
+
+      <div class="sidebar-footer">
+        <span class="status-dot"></span>
+        <span>笔记已在本机保存</span>
+      </div>
+    </aside>
+
+    <div class="sidebar-scrim" id="sidebarScrim"></div>
+
+    <main class="main-content">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="icon-btn menu-btn" id="menuBtn" aria-label="打开菜单">
+            <svg><use href="#icon-menu"></use></svg>
+          </button>
+          <div class="breadcrumbs">
+            <span>知识空间</span>
+            <svg><use href="#icon-chevron"></use></svg>
+            <strong id="currentView">全部笔记</strong>
+          </div>
+        </div>
+
+        <div class="topbar-actions">
+          <label class="search-box" for="searchInput">
+            <svg><use href="#icon-search"></use></svg>
+            <input id="searchInput" type="search" placeholder="搜索概念、课程或标签…" autocomplete="off">
+            <kbd>⌘ K</kbd>
+          </label>
+          <button class="icon-btn" id="themeToggle" aria-label="切换主题">
+            <svg class="theme-moon"><use href="#icon-moon"></use></svg>
+            <svg class="theme-sun"><use href="#icon-sun"></use></svg>
+          </button>
+          <a class="icon-btn github-btn" href="#" id="githubLink" target="_blank" rel="noreferrer" aria-label="在 GitHub 查看">
+            <svg><use href="#icon-github"></use></svg>
+          </a>
+        </div>
+      </header>
+
+      <div class="content-wrap">
+        <section class="hero" aria-labelledby="heroHeading">
+          <div class="hero-copy">
+            <div class="eyebrow"><span></span> 2026 秋季 · 人工智能课程</div>
+            <h1 id="heroHeading">把复杂的 AI，<br><em>整理成自己的知识。</em></h1>
+            <p>从一个概念到一套完整认知。课程重点、推导过程与项目复盘，都收纳在这个安静的知识空间里。</p>
+            <div class="hero-actions">
+              <button class="primary-btn" id="continueBtn">
+                继续学习
+                <svg><use href="#icon-arrow"></use></svg>
+              </button>
+              <button class="text-btn" id="exploreBtn">
+                浏览全部笔记
+              </button>
+            </div>
+          </div>
+
+          <div class="hero-visual" aria-hidden="true">
+            <div class="visual-grid"></div>
+            <div class="orb orb-one"></div>
+            <div class="orb orb-two"></div>
+            <svg class="neural-network" viewBox="0 0 420 300">
+              <g class="neural-lines">
+                <path d="M40 210 C110 210 115 85 190 85 S290 210 380 165"></path>
+                <path d="M40 70 C120 70 125 185 210 185 S315 90 380 120"></path>
+                <path d="M190 85 C210 50 270 45 315 90"></path>
+                <path d="M190 85 C235 120 240 230 325 230"></path>
+              </g>
+              <g class="neural-dots">
+                <circle cx="40" cy="210" r="5"></circle>
+                <circle cx="190" cy="85" r="7"></circle>
+                <circle cx="210" cy="185" r="5"></circle>
+                <circle cx="315" cy="90" r="4"></circle>
+                <circle cx="380" cy="165" r="7"></circle>
+                <circle cx="380" cy="120" r="5"></circle>
+                <circle cx="325" cy="230" r="4"></circle>
+              </g>
+            </svg>
+            <div class="visual-note">
+              <span class="visual-note-label">TODAY'S FOCUS</span>
+              <strong>Attention<br>is all you need.</strong>
+              <span class="visual-note-meta">Transformer · 18 min</span>
+            </div>
+            <div class="visual-index">03</div>
+          </div>
+        </section>
+
+        <section class="insights" aria-label="学习概览">
+          <article class="insight-card">
+            <div class="insight-icon coral"><svg><use href="#icon-book"></use></svg></div>
+            <div>
+              <span>课程笔记</span>
+              <strong id="statNotes">0</strong>
+            </div>
+            <small>篇已整理</small>
+          </article>
+          <article class="insight-card">
+            <div class="insight-icon violet"><svg><use href="#icon-clock"></use></svg></div>
+            <div>
+              <span>专注时长</span>
+              <strong id="statMinutes">0</strong>
+            </div>
+            <small>分钟本周</small>
+          </article>
+          <article class="insight-card">
+            <div class="insight-icon lime"><svg><use href="#icon-check"></use></svg></div>
+            <div>
+              <span>完成进度</span>
+              <strong id="statDone">0</strong>
+            </div>
+            <small>篇已掌握</small>
+          </article>
+        </section>
+
+        <section class="library" id="library">
+          <div class="section-header">
+            <div>
+              <div class="section-kicker">YOUR LIBRARY</div>
+              <h2 id="libraryTitle">最近更新的笔记</h2>
+            </div>
+            <div class="section-tools">
+              <button class="filter-btn" id="bookmarkFilter" aria-pressed="false">
+                <svg><use href="#icon-bookmark"></use></svg>
+                只看收藏
+              </button>
+              <label class="sort-select">
+                <span>排序</span>
+                <select id="sortSelect" aria-label="笔记排序方式">
+                  <option value="updated">最近更新</option>
+                  <option value="reading">阅读时长</option>
+                  <option value="title">标题 A–Z</option>
+                </select>
+              </label>
+            </div>
+          </div>
+
+          <div class="category-chips" id="categoryChips" role="group" aria-label="按课程筛选"></div>
+          <div class="notes-grid" id="notesGrid"></div>
+          <div class="empty-state" id="emptyState" hidden>
+            <div class="empty-symbol">∅</div>
+            <h3>没有找到匹配的笔记</h3>
+            <p>换个关键词试试，或创建一个新的知识片段。</p>
+            <button class="secondary-btn" id="emptyCreateBtn">新建笔记</button>
+          </div>
+        </section>
+
+        <footer class="page-footer">
+          <span>思屿 AI Notes · 让知识有迹可循</span>
+          <span>Built with curiosity.</span>
+        </footer>
+      </div>
+    </main>
+  </div>
+
+  <div class="reader-overlay" id="readerOverlay" hidden>
+    <div class="reader-backdrop" data-close-reader></div>
+    <article class="reader-panel" id="readerPanel" aria-modal="true" role="dialog" aria-labelledby="readerTitle">
+      <div class="reader-toolbar">
+        <button class="icon-btn" data-close-reader aria-label="关闭阅读器">
+          <svg><use href="#icon-close"></use></svg>
+        </button>
+        <div class="reader-toolbar-center">
+          <span id="readerCategory">课程笔记</span>
+          <span class="reading-progress-text" id="readerProgressText">0%</span>
+        </div>
+        <div class="reader-actions">
+          <button class="icon-btn reader-bookmark" id="readerBookmark" aria-label="收藏笔记">
+            <svg><use href="#icon-bookmark"></use></svg>
+          </button>
+          <button class="icon-btn" id="readerCloseTop" aria-label="关闭">
+            <svg><use href="#icon-close"></use></svg>
+          </button>
+        </div>
+        <div class="reader-progress"><span id="readerProgressBar"></span></div>
+      </div>
+      <div class="reader-scroll" id="readerScroll">
+        <header class="reader-header">
+          <div class="reader-meta">
+            <span class="note-number" id="readerNumber">NOTE 01</span>
+            <span id="readerDate">2026.10.12</span>
+            <span id="readerReadTime">8 分钟阅读</span>
+          </div>
+          <h1 id="readerTitle">笔记标题</h1>
+          <p class="reader-summary" id="readerSummary"></p>
+          <div class="reader-tags" id="readerTags"></div>
+        </header>
+        <div class="reader-layout">
+          <div class="reader-body markdown-body" id="readerBody"></div>
+          <aside class="reader-toc">
+            <span>本篇目录</span>
+            <nav id="readerToc"></nav>
+            <div class="toc-divider"></div>
+            <button class="complete-btn" id="completeBtn">
+              <span class="complete-icon"><svg><use href="#icon-check"></use></svg></span>
+              <span id="completeLabel">标记为已掌握</span>
+            </button>
+          </aside>
+        </div>
+        <footer class="reader-footer">
+          <span>END OF NOTE</span>
+          <span class="reader-footer-mark">思屿</span>
+        </footer>
+      </div>
+    </article>
+  </div>
+
+  <dialog class="note-dialog" id="noteDialog">
+    <form method="dialog" id="noteForm">
+      <div class="dialog-head">
+        <div>
+          <span class="section-kicker">NEW NOTE</span>
+          <h2>记录新的知识</h2>
+        </div>
+        <button class="icon-btn" value="cancel" aria-label="关闭">
+          <svg><use href="#icon-close"></use></svg>
+        </button>
+      </div>
+      <label class="form-field">
+        <span>标题</span>
+        <input id="noteTitleInput" name="title" type="text" placeholder="例如：多模态模型中的对齐方法" required maxlength="80">
+      </label>
+      <div class="form-row">
+        <label class="form-field">
+          <span>所属课程</span>
+          <select id="noteCategoryInput" name="category" required></select>
+        </label>
+        <label class="form-field">
+          <span>阅读时长</span>
+          <select id="noteTimeInput" name="time">
+            <option value="3">3 分钟</option>
+            <option value="5" selected>5 分钟</option>
+            <option value="8">8 分钟</option>
+            <option value="12">12 分钟</option>
+            <option value="18">18 分钟</option>
+          </select>
+        </label>
+      </div>
+      <label class="form-field">
+        <span>摘要</span>
+        <input id="noteSummaryInput" name="summary" type="text" placeholder="用一句话概括这篇笔记" maxlength="140">
+      </label>
+      <label class="form-field">
+        <span>正文 <small>支持标题、列表、引用与代码块</small></span>
+        <textarea id="noteContentInput" name="content" rows="9" placeholder="## 核心概念&#10;&#10;在这里写下你的理解…"></textarea>
+      </label>
+      <div class="dialog-actions">
+        <button class="text-btn" value="cancel" type="button" id="cancelNoteBtn">取消</button>
+        <button class="primary-btn" type="submit">保存到笔记库 <svg><use href="#icon-arrow"></use></svg></button>
+      </div>
+    </form>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite">
+    <span class="toast-icon"><svg><use href="#icon-check"></use></svg></span>
+    <span id="toastText">已保存</span>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
